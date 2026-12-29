@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect x="1" y="1" width="30" height="30" rx="8" fill="#131722" stroke="#2B3345" stroke-width="1.5"/>
+  <!-- 4-color Google Gemini sparkle -->
+  <path d="M16 5C16 11.075 11.075 16 5 16H16V5Z" fill="#4285F4"/>
+  <path d="M16 5C16 11.075 20.925 16 27 16H16V5Z" fill="#EA4335"/>
+  <path d="M16 27C16 20.925 11.075 16 5 16H16V27Z" fill="#FBBC05"/>
+  <path d="M16 27C16 20.925 20.925 16 27 16H16V27Z" fill="#34A853"/>
+</svg>

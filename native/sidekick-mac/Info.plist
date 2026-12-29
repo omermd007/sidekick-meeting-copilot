@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key>
+  <string>com.sidekick.mac</string>
+  <key>CFBundleName</key>
+  <string>Sidekick Mac Helper</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Sidekick needs microphone permission to transcribe your voice during meetings.</string>
+  <key>NSAudioCaptureUsageDescription</key>
+  <string>Sidekick needs system audio permission to capture meeting audio directly across Meet, Zoom, and Teams.</string>
+</dict>
+</plist>

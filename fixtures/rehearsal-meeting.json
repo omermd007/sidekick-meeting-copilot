@@ -1,0 +1,38 @@
+{
+  "title": "Northwind support portal: rollout plan (synthetic)",
+  "config": {
+    "projectName": "Northwind support portal (rehearsal)",
+    "projectGoal": "Lock the rollout plan for moving Northwind's customer support to the new portal, including customer data privacy and cost controls.",
+    "projectMemory": "Client: Northwind (fictional, for rehearsal only).\nScope: move ~40 support workflows to the new portal; role-based access; ticket migration; validate the top reporting dashboards.\nStakeholders: program manager (runs the meeting), Priya (support operations lead), legal lead.\nConstraints: the old system shuts off in June; personal data must only be visible to agents who need it; finance is sensitive to surprise invoices.\nCurrent process: shared inbox, spreadsheet ticket copies, manual queue sorting, macros, a reporting export.",
+    "keyterms": ["Northwind", "Priya", "support portal", "macros", "seat plan"]
+  },
+  "turns": [
+    { "speaker": "them:0", "text": "Hey everyone, can you hear me okay? Give it a minute, a few more people are joining." },
+    { "speaker": "them:1", "text": "Yeah, I can hear you. How was everyone's weekend?" },
+    { "speaker": "you", "text": "Pretty good, thanks. Got some hiking in before the rain." },
+    { "speaker": "them:2", "text": "Lucky you. It poured here all weekend.", "gapMs": 1500 },
+    { "speaker": "them:0", "text": "Okay, let's get started. Today we want to lock the rollout plan for the portal and talk about customer data." },
+    { "speaker": "them:0", "text": "Quick recap. We have about forty support workflows moving over, and the old system shuts off in June." },
+    { "speaker": "them:1", "text": "Right now we copy tickets with spreadsheets and a lot of manual checks. It's fragile." },
+    { "speaker": "you", "text": "That lines up with what we saw in discovery. The June shutoff is the main constraint." },
+    { "speaker": "them:2", "text": "My main concern is personal data. Legal does not want raw customer details visible to every agent at all." },
+    { "speaker": "them:2", "text": "So how would you handle customer data privacy before we go live?", "gapMs": 5000 },
+    { "speaker": "you", "text": "Good question. I'd mask personal fields by default and only show them to agents who need them, with every view logged." },
+    { "speaker": "them:2", "text": "And supervisors could still search by customer?", "gapMs": 4000 },
+    { "speaker": "you", "text": "Yes. Search works on a masked reference, and the full record sits behind a separate, approved role." },
+    { "speaker": "them:1", "text": "Let me explain what the process looks like today, so we're all on the same page." },
+    { "speaker": "them:1", "text": "Tickets come in by email, then someone sorts them into queues by hand, and a few macros clean things up." },
+    { "speaker": "them:0", "text": "Cost is the other thing leadership keeps asking about. Finance got burned by a surprise invoice on another project." },
+    { "speaker": "them:0", "text": "Is there a way to cap the license spend for support without slowing down the busy season?", "gapMs": 5000 },
+    { "speaker": "you", "text": "We can start with a fixed number of seats and a pre-approved ceiling for seasonal staff, so spend has a hard limit." },
+    { "speaker": "them:1", "text": "That works for me. What about the reporting dashboards, do they need to change?", "gapMs": 4000 },
+    { "speaker": "you", "text": "They can pull from the portal through the standard export. We'd validate the top twenty reports first." },
+    { "speaker": "them:0", "text": "Okay, so the decision is: we pilot data masking on the billing queue first, and support gets a fixed seat budget." },
+    { "speaker": "them:2", "text": "Agreed from legal, as long as we review the access roles together." },
+    { "speaker": "them:0", "text": "Action items. Priya, can you send the list of sensitive fields by Friday?" },
+    { "speaker": "them:1", "text": "Yes, I'll have it to you by Friday." },
+    { "speaker": "you", "text": "I'll draft the access role design and the seat plan by next Wednesday." },
+    { "speaker": "them:0", "text": "Great. Let's reconvene next week. Thanks everyone." },
+    { "speaker": "them:2", "text": "Thanks, bye." }
+  ]
+}

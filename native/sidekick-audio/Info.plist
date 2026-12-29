@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key>
+  <string>com.sidekick.audio</string>
+  <key>CFBundleName</key>
+  <string>Sidekick Audio Helper</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Sidekick records your microphone to transcribe your side of meetings locally.</string>
+  <key>NSAudioCaptureUsageDescription</key>
+  <string>Sidekick captures system audio to transcribe meeting participants across Google Meet, Zoom, and Teams without needing a browser tab picker.</string>
+</dict>
+</plist>

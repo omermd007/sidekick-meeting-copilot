@@ -1,0 +1,342 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design tokens ──────────────────────────────────────────────────────────
+   RGB triplets so Tailwind alpha modifiers work (bg-accent/10). Dark is the
+   default for calls; light follows prefers-color-scheme unless the ⋯ menu
+   override sets data-theme on <html> (cookie → root layout, no inline script). */
+@layer base {
+  :root,
+  [data-theme='dark'] {
+    --canvas: 11 13 18;
+    --surface: 18 21 28;
+    --surface-2: 26 30 39;
+    --line: 38 43 54;
+    --fg: 236 239 244;
+    --muted: 160 168 184; /* 8.1:1 on canvas */
+    --accent: 109 142 250;
+    --live: 52 211 153;
+    --shine: 250 204 21;
+    --warn: 251 146 60;
+    --danger: 248 113 113;
+    --you: 167 139 250;
+    color-scheme: dark;
+  }
+  [data-theme='light'] {
+    --canvas: 248 249 251;
+    --surface: 255 255 255;
+    --surface-2: 241 243 247;
+    --line: 225 229 236;
+    --fg: 17 24 39;
+    --muted: 75 85 99; /* 7.2:1 on canvas */
+    --accent: 67 97 238;
+    --live: 5 150 105;
+    --shine: 180 120 4;
+    --warn: 194 65 12;
+    --danger: 185 28 28;
+    --you: 109 40 217;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+      --canvas: 248 249 251;
+      --surface: 255 255 255;
+      --surface-2: 241 243 247;
+      --line: 225 229 236;
+      --fg: 17 24 39;
+      --muted: 75 85 99;
+      --accent: 67 97 238;
+      --live: 5 150 105;
+      --shine: 180 120 4;
+      --warn: 194 65 12;
+      --danger: 185 28 28;
+      --you: 109 40 217;
+      color-scheme: light;
+    }
+  }
+  @media (prefers-contrast: more) {
+    :root {
+      --muted: 200 205 215;
+      --line: 90 98 115;
+    }
+    [data-theme='light'] {
+      --muted: 40 48 60;
+      --line: 150 158 172;
+    }
+  }
+
+  :root {
+    --script-size: 1.125rem; /* 18px; ⌥↑ / ⌥↓ adjusts */
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    background: rgb(var(--canvas));
+    color: rgb(var(--fg));
+    font-family: 'Google Sans', 'Google Sans Text', 'Product Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.3);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  kbd {
+    font-family: inherit;
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.55);
+    backdrop-filter: blur(2px);
+  }
+  /* Transcript/center splitter drag (set on <html> by LiveFeed). */
+  html.resizing,
+  html.resizing * {
+    cursor: col-resize !important;
+    user-select: none !important;
+  }
+}
+
+@layer components {
+  /* ─── Buttons ─── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors disabled:opacity-50;
+  }
+  .btn-primary {
+    /* dark text on the accent: 6.4:1 (white would be 3.0:1) */
+    @apply btn bg-accent text-canvas hover:bg-accent/90;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-surface text-fg hover:bg-surface-2;
+  }
+  .btn-quiet {
+    @apply btn text-muted hover:bg-surface-2 hover:text-fg;
+  }
+  .btn-icon {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-fg transition-colors hover:bg-surface-2 disabled:opacity-50;
+  }
+  .icon-action {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface-2 hover:text-fg;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-0.5 text-xs text-muted;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line bg-canvas px-3 py-2 text-sm text-fg placeholder:text-muted/70 focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/25;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium text-muted;
+  }
+  .panel {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .kbd {
+    @apply rounded border px-1 text-[0.7rem] leading-4 opacity-80;
+    border-color: color-mix(in srgb, currentColor 30%, transparent);
+  }
+  .rail-title {
+    @apply text-base font-semibold text-fg;
+  }
+  /* ⋯ menu: a native popover pinned under the header's right edge. Never set
+     `display` on the popover itself (it would override the closed state). */
+  .menu-popover {
+    position: fixed;
+    inset: auto;
+    top: 3.25rem;
+    right: 0.75rem;
+    margin: 0;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+  .menu-popover:popover-open {
+    animation: fade-in 120ms ease-out;
+  }
+
+  /* ─── Consultant card: gist-first teleprompter ─── */
+  .gist {
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .script {
+    font-size: var(--script-size);
+    line-height: 1.6;
+    max-width: 62ch;
+    text-wrap: pretty;
+  }
+  .script strong,
+  .rich strong {
+    font-weight: 650;
+    background: linear-gradient(transparent 62%, rgb(var(--accent) / 0.28) 0);
+  }
+  .card-arrive {
+    /* arrive calmly → glow briefly → go stale after 90 s. Zero JS. */
+    animation:
+      card-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      attention 2.4s ease-out,
+      go-stale 600ms ease 90s forwards;
+  }
+  .caret::after {
+    content: '';
+    display: inline-block;
+    width: 0.5ch;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -0.12em;
+    background: rgb(var(--accent) / 0.7);
+    animation: blink 1s steps(2, start) infinite;
+  }
+  .skeleton {
+    border-radius: 6px;
+    background: linear-gradient(90deg, rgb(var(--line) / 0.6), rgb(var(--line)), rgb(var(--line) / 0.6));
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+
+  /* ─── Status pill ─── */
+  .pill-drafting {
+    background-image: linear-gradient(90deg, transparent, rgb(var(--accent) / 0.18), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+  .pill-flash {
+    animation: ring-flash 900ms ease-out;
+  }
+  .meter {
+    width: 3px;
+    height: 14px;
+    border-radius: 2px;
+    overflow: hidden;
+    background: rgb(var(--line));
+  }
+  .meter::after {
+    content: '';
+    display: block;
+    height: 100%;
+    background: rgb(var(--live));
+    transform: scaleY(var(--level, 0)); /* compositor-only */
+    transform-origin: bottom;
+    transition: transform 80ms linear;
+  }
+
+  /* ─── Long lists: skip layout/paint for off-screen rows ─── */
+  .cv-row {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 64px;
+  }
+  .cv-row-sm {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 40px;
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--line)) transparent;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Real keyframes for the entrance utilities the old UI referenced via a plugin. */
+  .fade-in {
+    animation: fade-in 160ms ease-out;
+  }
+  .rise-in {
+    animation: card-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Setup screen only: cursor glow driven by CSS variables (no React renders). */
+  .setup-glow {
+    background:
+      radial-gradient(650px circle at var(--mx, 50%) var(--my, 30%), rgb(var(--accent) / 0.14), transparent 70%),
+      radial-gradient(1100px circle at var(--mx, 50%) var(--my, 30%), rgb(var(--live) / 0.05), transparent 80%);
+  }
+
+  /* "New answer ▸" while you're reading: three soft pulses, then still. */
+  .nudge {
+    animation: ring-flash 1.2s ease-out 3;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes attention {
+  from {
+    box-shadow:
+      0 0 0 1px rgb(var(--accent) / 0.9),
+      0 0 28px rgb(var(--accent) / 0.22);
+  }
+}
+@keyframes go-stale {
+  to {
+    opacity: 0.6;
+    filter: saturate(0.4);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes ring-flash {
+  from {
+    box-shadow: 0 0 0 3px rgb(var(--accent) / 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 0 rgb(var(--accent) / 0);
+  }
+}
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-arrive {
+    animation: go-stale 1ms 90s forwards;
+  }
+  .pill-drafting,
+  .skeleton,
+  .caret::after,
+  .pill-flash,
+  .fade-in,
+  .rise-in,
+  .nudge {
+    animation: none;
+  }
+  .meter::after {
+    transition: none;
+  }
+}
